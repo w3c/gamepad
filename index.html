@@ -952,17 +952,20 @@
               <li>Let |surfaceId:unsigned long| be the current surface
               enumeration index.
               </li>
-              <li>If the touch surface exposes maximum surface dimensions in
-              device units, then set |touch|.{{GamepadTouch/surfaceDimensions}}
-              to a {{DOMRectReadOnly}} with {{DOMRectReadOnly/width}} and
-              {{DOMRectReadOnly/height}} initialized to the maximum X and Y
-              dimensions on the touch surface in device units.
-              </li>
               <li>Repeat the following steps for each active touch point
               reported by the |gamepad| for the current touch surface.
                 <ol>
                   <li>Let |touch:GamepadTouch| be a newly created
                   {{GamepadTouch}} object.
+                  </li>
+                  <li>If the touch surface exposes maximum surface dimensions
+                  in device units, then set
+                  |touch|.{{GamepadTouch/surfaceDimensions}} to a
+                  {{DOMRectReadOnly}} with {{DOMRectReadOnly/width}} and
+                  {{DOMRectReadOnly/height}} initialized to the maximum X and
+                  Y dimensions on the touch surface in device units.
+                  Otherwise, set |touch|.{{GamepadTouch/surfaceDimensions}} to
+                  `null`.
                   </li>
                   <li>Set |touch|.{{GamepadTouch/surfaceId}} to be |surfaceId|.
                   </li>
